@@ -1,0 +1,273 @@
+{
+ "lista_lotes": "Solares de Loreto, segunda etapa, lista de agosto de 2026",
+ "lotes": [
+  {
+   "codigo": "LT-490",
+   "superficie": "490 m²",
+   "contado": "8.000",
+   "entrega": "1.000",
+   "cuotas": "84 de USD 100",
+   "total": "9.400",
+   "estado": "disponible"
+  },
+  {
+   "codigo": "LT-550",
+   "superficie": "550 m²",
+   "contado": "9.000",
+   "entrega": "1.000",
+   "cuotas": "96 de USD 100",
+   "total": "10.600",
+   "estado": "disponible"
+  },
+  {
+   "codigo": "LT-780",
+   "superficie": "780 m²",
+   "contado": "13.000",
+   "entrega": "1.500",
+   "cuotas": "120 de USD 130",
+   "total": "17.100",
+   "estado": "disponible"
+  },
+  {
+   "codigo": "LT-1250",
+   "superficie": "1.250 m²",
+   "contado": "20.000",
+   "entrega": "2.000",
+   "cuotas": "120 de USD 200",
+   "total": "26.000",
+   "estado": "disponible"
+  }
+ ],
+ "productos": [
+  {
+   "id": "autos",
+   "codigo": "",
+   "rubro": "autos",
+   "nombre": "Autos",
+   "dato": "Compra-venta. Pídanos los disponibles",
+   "precio": "Consultar",
+   "estado": "disponible",
+   "texto": "",
+   "ficha": [],
+   "pos": "50% 45%",
+   "fotos": [
+    {
+     "src": "autos-playa",
+     "alt": "Playa de autos, imagen ilustrativa",
+     "epi": ""
+    }
+   ],
+   "ilustrativa": true
+  },
+  {
+   "id": "motos",
+   "codigo": "",
+   "rubro": "motos",
+   "nombre": "Motos",
+   "dato": "Compra-venta. Pídanos las disponibles",
+   "precio": "Consultar",
+   "estado": "disponible",
+   "texto": "",
+   "ficha": [],
+   "pos": "30% 50%",
+   "fotos": [
+    {
+     "src": "moto",
+     "alt": "Moto, imagen ilustrativa",
+     "epi": ""
+    }
+   ],
+   "ilustrativa": true
+  },
+  {
+   "id": "maquinas",
+   "codigo": "",
+   "rubro": "maquinas",
+   "nombre": "Máquinas",
+   "dato": "Compra-venta. Pídanos las disponibles",
+   "precio": "Consultar",
+   "estado": "disponible",
+   "texto": "",
+   "ficha": [],
+   "pos": "50% 50%",
+   "fotos": [
+    {
+     "src": "maquina",
+     "alt": "Tractor con pala, imagen ilustrativa",
+     "epi": ""
+    }
+   ],
+   "ilustrativa": true
+  },
+  {
+   "id": "permutas",
+   "codigo": "",
+   "rubro": "permutas",
+   "nombre": "Entregue el suyo",
+   "dato": "Auto, moto o máquina como parte de pago",
+   "precio": "Se tasa antes de firmar",
+   "estado": "disponible",
+   "texto": "",
+   "ficha": [],
+   "pos": "50% 50%",
+   "fotos": [
+    {
+     "src": "autos-dos",
+     "alt": "Dos autos, imagen ilustrativa",
+     "epi": ""
+    }
+   ],
+   "ilustrativa": true
+  },
+  {
+   "id": "departamento-torre-aymara",
+   "codigo": "DP-01",
+   "rubro": "departamentos",
+   "nombre": "Departamento en Torre Aymará",
+   "dato": "Beethoven 1650, Posadas",
+   "precio": "Consultar",
+   "estado": "disponible",
+   "texto": "Es la obra más grande que hicimos. Veintiuna plantas pensadas para que las unidades del frente miren a la ciudad y al río.",
+   "ficha": [
+    [
+     "Edificio",
+     "Torre Aymará"
+    ],
+    [
+     "Dirección",
+     "Beethoven 1650, Posadas"
+    ],
+    [
+     "Superficie del edificio",
+     "16.000 m² en 21 plantas"
+    ],
+    [
+     "Estado",
+     "Terminada, con unidades en venta"
+    ]
+   ],
+   "pos": "50% 50%",
+   "fotos": [
+    {
+     "src": "aymara-depto",
+     "alt": "Interior de un departamento de Torre Aymará",
+     "epi": "Un departamento terminado."
+    },
+    {
+     "src": "aymara-plano",
+     "alt": "Plano de una planta de departamentos de Torre Aymará",
+     "epi": "Una planta de departamentos. Plano del proyecto."
+    }
+   ]
+  },
+  {
+   "id": "local-torre-aymara",
+   "codigo": "LC-01",
+   "rubro": "locales",
+   "nombre": "Local en Torre Aymará",
+   "dato": "Planta baja",
+   "precio": "Consultar",
+   "estado": "disponible",
+   "texto": "Es la obra más grande que hicimos. Veintiuna plantas pensadas para que las unidades del frente miren a la ciudad y al río.",
+   "ficha": [
+    [
+     "Edificio",
+     "Torre Aymará"
+    ],
+    [
+     "Dirección",
+     "Beethoven 1650, Posadas"
+    ],
+    [
+     "Superficie del edificio",
+     "16.000 m² en 21 plantas"
+    ],
+    [
+     "Estado",
+     "Terminada, con unidades en venta"
+    ]
+   ],
+   "pos": "50% 50%",
+   "fotos": [
+    {
+     "src": "aymara-local",
+     "alt": "Entrada vidriada del local",
+     "epi": "El local de planta baja."
+    }
+   ]
+  },
+  {
+   "id": "terraza-torre-aymara",
+   "codigo": "LC-02",
+   "rubro": "locales",
+   "nombre": "Terraza de Torre Aymará",
+   "dato": "630 m² con vista al Paraná",
+   "precio": "Consultar",
+   "estado": "disponible",
+   "texto": "Es la obra más grande que hicimos. Veintiuna plantas pensadas para que las unidades del frente miren a la ciudad y al río.",
+   "ficha": [
+    [
+     "Edificio",
+     "Torre Aymará"
+    ],
+    [
+     "Dirección",
+     "Beethoven 1650, Posadas"
+    ],
+    [
+     "Superficie del edificio",
+     "16.000 m² en 21 plantas"
+    ],
+    [
+     "Estado",
+     "Terminada, con unidades en venta"
+    ]
+   ],
+   "pos": "70% 50%",
+   "fotos": [
+    {
+     "src": "aymara-terraza",
+     "alt": "Último nivel de Torre Aymará con vista al río",
+     "epi": "La terraza, con el Paraná al fondo."
+    }
+   ]
+  },
+  {
+   "id": "unidad-complejo-ipanema",
+   "codigo": "DP-02",
+   "rubro": "departamentos",
+   "nombre": "Unidad en Complejo Ipanema",
+   "dato": "En obra, frente a la Costanera",
+   "precio": "Consultar",
+   "estado": "disponible",
+   "texto": "Está entre la avenida López Torres y la Costanera, con el río enfrente. La estructura está completa y las aberturas colocadas. Falta terminar los pisos superiores y la pintura. Se puede comprar durante la obra, y recibimos vehículos como parte de pago.",
+   "ficha": [
+    [
+     "Dirección",
+     "Costanera y Av. López Torres"
+    ],
+    [
+     "Destino",
+     "Viviendas, oficinas y cocheras"
+    ],
+    [
+     "Estado",
+     "En obra"
+    ]
+   ],
+   "pos": "0 50%",
+   "fotos": [
+    {
+     "src": "ipanema-vista",
+     "alt": "Vista a la Costanera desde el Complejo Ipanema",
+     "epi": "La vista desde uno de los pisos."
+    },
+    {
+     "src": "ipanema-losa",
+     "alt": "Tres obreros sobre una losa del Complejo Ipanema frente al río",
+     "epi": "Armado de una losa, con el Paraná atrás."
+    }
+   ]
+  }
+ ]
+}

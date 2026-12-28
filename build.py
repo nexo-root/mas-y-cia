@@ -1,4 +1,4 @@
-import sys,re;sys.path.insert(0,r"C:\dev\mas-y-cia\marca")
+import sys,re,json,glob,os;sys.path.insert(0,r"C:\dev\mas-y-cia\marca")
 from urllib.parse import quote
 from logo import *
 W=palabra(fg="currentColor",dot="#FF6A13")
@@ -37,7 +37,9 @@ def cabeza(t,p,foto="",alt="",pos="50% 50%"):
     return f'<div class="cabeza{" con" if foto else ""}"><div class="w"><h1>{t}</h1><div class="texto"><p>{p}</p></div></div>{f}</div>'
 def cierre(t,p,n,msg,boton):return f'<section class="banda"><div class="w dos"><div class="t"><h2>{t}</h2></div><div class="texto"><p>{p}</p><div class="acc"><a class="bt" {wa(n,msg)}>{boton}</a><a href="contacto.html">Otras formas de contacto</a></div></div></div></section>'
 
-LOTES=[("490 m²","8.000","1.000","84 de USD 100","9.400"),("550 m²","9.000","1.000","96 de USD 100","10.600"),("780 m²","13.000","1.500","120 de USD 130","17.100"),("1.250 m²","20.000","2.000","120 de USD 200","26.000")]
+# Los productos se cargan en productos.json, uno por vez. De ahí salen la tarjeta del catálogo y la página de cada uno.
+DATOS=json.load(open("productos.json",encoding="utf-8"))
+LOTES=[(l["superficie"],l["contado"],l["entrega"],l["cuotas"],l["total"]) for l in DATOS["lotes"]]
 tabla_lotes='<div class="tabla apila"><table><caption>Solares de Loreto, segunda etapa. Valores en dólares, lista de agosto de 2026.</caption><thead><tr><th>Superficie</th><th class="n">Contado</th><th class="n">Entrega</th><th class="n">Cuotas mensuales</th><th class="n">Total financiado</th></tr></thead><tbody>'+"".join(f'<tr><th scope="row">{a}</th><td class="n" data-c="Contado">USD {b}</td><td class="n" data-c="Entrega">USD {c}</td><td class="n" data-c="Cuotas">{d}</td><td class="n" data-c="Total financiado">USD {e}</td></tr>' for a,b,c,d,e in LOTES)+'</tbody></table></div>'
 
 def persona(n,cargo,txt,num,tel,saludo):return f'<div><div><h3>{n}</h3><p class="cargo">{cargo}</p></div><p>{txt}</p><a class="tel" {wa(num,saludo)}><b>{tel}</b><span>Escribirle por WhatsApp</span></a></div>'
@@ -60,8 +62,7 @@ SELECTOR=f'''<div class="lote" style="margin-top:34px"><div><p>Elija una superfi
 <div class="plan" aria-live="polite"><p class="gran"><span id="pl-e">USD {L0[2]}</span> de entrega y <span id="pl-c">{L0[3].replace(" de "," cuotas de ")}</span> por mes</p><dl><div><dt>Total financiado</dt><dd id="pl-t">USD {L0[4]}</dd></div><div><dt>Precio de contado</dt><dd id="pl-n">USD {L0[1]}</dd></div></dl></div></div>'''
 
 # ---------- inmuebles y automotores ----------
-# Para sumar un producto se agrega un renglón: (rubro, nombre, dato, precio, foto o dibujo). Un vehículo cargado va igual:
-# ("automotores","Marca modelo año","kilómetros, nafta","$ 0",foto("archivo","descripción"))
+# Para sumar un producto se agrega un bloque en productos.json (ver README.md). "estado": "vendido" lo saca del catálogo.
 def foto(a,alt,pos="50% 50%"):return f'<img src="img/{a}.webp" alt="{alt}" loading="lazy" style="object-position:{pos}">'
 def cuadro(m):
     l=m**.5*1.62;x,y=66-l/2,72-l;v='stroke="#cdbfa6" stroke-width="1" fill="none"'
@@ -69,19 +70,27 @@ def cuadro(m):
     r="".join(f'<rect x="{x+k*l:.1f}" y="{y-j*l:.1f}" width="{l:.1f}" height="{l:.1f}"/>' for k in range(-3,4) for j in (0,1))
     t=f"{m:,}".replace(",",".")
     return f'<svg viewBox="0 0 132 99" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lote de {m} metros cuadrados, dibujado a escala"><g {v}>{r}</g><rect y="72" width="132" height="27" fill="#e2d6c1"/><path d="M0 85.5H132" stroke="#fff" stroke-width="1.4" stroke-dasharray="7 6"/><rect x="{x:.1f}" y="{y:.1f}" width="{l:.1f}" height="{l:.1f}" fill="#FF6A13"/><text x="66" y="{72-l/2+3.6:.1f}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141312">{t} m²</text></svg>'
-PROD=[("autos","Autos","Compra-venta. Pídanos los disponibles","Consultar",foto("autos-playa","Playa de autos, imagen ilustrativa","50% 45%")),
-("motos","Motos","Compra-venta. Pídanos las disponibles","Consultar",foto("moto","Moto, imagen ilustrativa","30% 50%")),
-("maquinas","Máquinas","Compra-venta. Pídanos las disponibles","Consultar",foto("maquina","Tractor con pala, imagen ilustrativa")),
-("permutas","Entregue el suyo","Auto, moto o máquina como parte de pago","Se tasa antes de firmar",foto("autos-dos","Dos autos, imagen ilustrativa"))]
-PROD+=[("lotes",f"Lote de {a}",f"Entrega USD {c} y {q.replace(' de ',' cuotas de ')}",f"USD {b}",cuadro(int(a.split()[0].replace(".","")))) for a,b,c,q,e in LOTES]
-PROD+=[("departamentos","Departamento en Torre Aymará","Beethoven 1650, Posadas","Consultar",foto("aymara-depto","Interior de un departamento de Torre Aymará")),("locales","Local en Torre Aymará","Planta baja","Consultar",foto("aymara-local","Entrada vidriada del local")),("locales","Terraza de Torre Aymará","630 m² con vista al Paraná","Consultar",foto("aymara-terraza","Último nivel de Torre Aymará con vista al río","70% 50%")),("departamentos","Unidad en Complejo Ipanema","En obra, frente a la Costanera","Consultar",foto("ipanema-vista","Vista a la Costanera desde el Complejo Ipanema","0 50%"))]
+def metros(sup):return int(sup.split()[0].replace(".",""))
+PROD=[dict(p,imagen=foto(p["fotos"][0]["src"],p["fotos"][0]["alt"],p.get("pos","50% 50%"))) for p in DATOS["productos"]]
+for l in DATOS["lotes"]:
+    m=metros(l["superficie"]);q=l["cuotas"].replace(" de "," cuotas de ")
+    PROD.append(dict(id=f"lote-{m}",codigo=l["codigo"],rubro="lotes",nombre=f'Lote de {l["superficie"]}',dato=f'Entrega USD {l["entrega"]} y {q}',precio=f'USD {l["contado"]}',estado=l.get("estado","disponible"),imagen=cuadro(m),fotos=[],m2=m,
+        texto="Un lote en Solares de Loreto, un barrio abierto en Loreto, Misiones. Desde la firma del boleto, ante escribano, puede alambrar, plantar o empezar a construir.",
+        ficha=[["Precio de contado",f'USD {l["contado"]}'],["Entrega",f'USD {l["entrega"]}'],["Cuotas mensuales",q],["Total financiado",f'USD {l["total"]}'],["Lista",DATOS["lista_lotes"]]]))
+ids=[p["id"] for p in PROD]
+assert len(ids)==len(set(ids)),"hay dos productos con el mismo id en productos.json"
+def conpagina(p):return not p.get("ilustrativa")
 INMUEBLES=[("lotes","Lotes"),("departamentos","Departamentos"),("locales","Locales y pisos")]
 AUTOMOTORES=[("autos","Autos"),("motos","Motos"),("maquinas","Máquinas"),("permutas","Permutas")]
 def tarjeta(k):
-    r,n,d,p,f=PROD[k]
-    pr=f"<b>{p}</b>" if p!="Consultar" else ""
-    return f'<article class="prod-t" data-r="{r}"><div class="ima">{f}</div><div class="inf"><h3>{n}</h3><p>{d}</p>{pr}<a class="ag" {wa(JD,"Hola, consulto por: "+n+".")} aria-label="Consultar por {n}">Consultar</a></div></article>'
-def catalogo(t):return '<div class="filtros" role="group" aria-label="Filtrar"><button type="button" data-f="" aria-pressed="true">Todos</button>'+"".join(f'<button type="button" data-f="{a}" aria-pressed="false">{b}</button>' for a,b in t)+'</div><div class="grilla">'+"".join(tarjeta(k) for a,_ in t for k,x in enumerate(PROD) if x[0]==a)+"</div>"
+    p=PROD[k];r,n,d,pre=p["rubro"],p["nombre"],p["dato"],p["precio"]
+    pr=f"<b>{pre}</b>" if pre!="Consultar" else ""
+    ima,titulo=p["imagen"],n
+    if conpagina(p):
+        u=f'p-{p["id"]}.html'
+        ima=f'<a href="{u}" tabindex="-1" aria-hidden="true">{ima}</a>';titulo=f'<a href="{u}">{n}</a>'
+    return f'<article class="prod-t" data-r="{r}"><div class="ima">{ima}</div><div class="inf"><h3>{titulo}</h3><p>{d}</p>{pr}<a class="ag" {wa(JD,"Hola, consulto por: "+n+".")} aria-label="Consultar por {n}">Consultar</a></div></article>'
+def catalogo(t):return '<div class="filtros" role="group" aria-label="Filtrar"><button type="button" data-f="" aria-pressed="true">Todos</button>'+"".join(f'<button type="button" data-f="{a}" aria-pressed="false">{b}</button>' for a,b in t)+'</div><div class="grilla">'+"".join(tarjeta(k) for a,_ in t for k,x in enumerate(PROD) if x["rubro"]==a and x["estado"]!="vendido")+"</div>"
 def sec(t,p,cont,link="",cls="",id=""):return f'<section class="sec {cls}"{f' id="{id}"' if id else ""}><div class="w"><div class="sec-t"><h2>{t}</h2><p>{p}</p>{link}</div>{cont}</div></section>'
 CONDI='<div class="cuatro dos-c"><div><h3>Financiación</h3><p>La entrega y las cuotas se acuerdan en cada operación y quedan por escrito antes de firmar.</p></div><div><h3>Permutas</h3><p>Recibimos autos, motos, máquinas y terrenos como parte de pago. Se tasan antes de firmar.</p></div></div>'
 AYUDA='<p class="nota" style="margin-top:24px;max-width:78ch">'
@@ -94,6 +103,30 @@ pag("automotores","Autos, motos y máquinas en Posadas | Mas y Cía.","Compra-ve
 +sec("Automotores disponibles","También recibimos el suyo como parte de pago.",catalogo(AUTOMOTORES)+AYUDA+"Las imágenes son ilustrativas. Le pasamos fotos y datos de lo que hay disponible.</p>",id="venta")
 +f'''<section class="sec oscura"><div class="w"><div class="sec-t"><h2>Permutas y financiación</h2></div><div class="cuatro dos-c"><div><h3>Permutas</h3><p>Entrega un auto, una moto, una máquina o un terreno como parte de pago de otro vehículo, de un lote o de un departamento. Se tasa antes de firmar.</p></div><div><h3>Financiación</h3><p>La entrega y las cuotas se acuerdan en cada operación y quedan por escrito antes de firmar.</p></div></div></div></section>
 <section class="banda"><div class="w dos"><div class="t"><h2>Cuéntenos qué necesita</h2><p>Se abre WhatsApp con el mensaje escrito. Esta página no guarda sus datos.</p></div><form id="fauto" data-tel="{JD}"><label>Quiero<select name="q"><option value="comprar">Comprar</option><option value="vender">Vender</option><option value="permutar">Permutar</option><option value="financiar">Financiar</option></select></label><label>Qué cosa<select name="t"><option>un auto</option><option>una moto</option><option>una máquina</option></select></label><label>Marca, modelo y año <i>(si lo sabe)</i><input name="v" autocomplete="off"></label><div><button class="bt" type="submit">Consultar por WhatsApp</button></div></form></div></section>''')
+
+# ---------- una página por producto ----------
+for viejo in glob.glob("p-*.html"):os.remove(viejo)
+def producto(p):
+    n,vendido=p["nombre"],p["estado"]=="vendido"
+    madre="inmuebles" if p["rubro"] in dict(INMUEBLES) else "automotores"
+    slug=f'p-{p["id"]}';MADRE[slug]=madre
+    ficha=[] if vendido else list(p.get("ficha",[]))
+    ficha.append(["Código",p["codigo"]])
+    d="".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a,b in ficha)
+    if p.get("m2"):fotos=f'<figure>{p["imagen"]}<figcaption class="epi">Dibujo a escala de la superficie.</figcaption></figure>'
+    else:fotos="".join(fig(f["src"],f["alt"],f.get("epi",""),lazy=i>0) for i,f in enumerate(p["fotos"]))
+    precio="" if vendido or p["precio"]=="Consultar" else f'<p class="precio">{p["precio"]}{" de contado" if p.get("m2") else ""}</p>'
+    estado='<p class="precio">Vendido</p>' if vendido else ""
+    texto=f'<p>{p["texto"]}</p>' if p.get("texto") else ""
+    boton="Consultar por otros disponibles" if vendido else "Consultar por WhatsApp"
+    msg=f'Hola, consulto por: {n} (código {p["codigo"]}).'
+    mas=f'<a href="{madre}.html#{p["rubro"]}">Ver todo lo disponible</a>'
+    nota="Los valores y la disponibilidad se confirman por escrito." if not vendido else "Este producto ya se vendió."
+    pag(slug,f"{n} | Mas y Cía.",f'{n}. {p["dato"]}.',cabeza(n,p["dato"])+f'''<div class="w"><article class="obra ficha-p"><div class="fotos uno">{fotos}</div><div>{estado}{precio}{texto}<dl class="ficha">{d}</dl><div class="acc"><a class="bt" {wa(JD,msg)}>{boton}</a>{mas}</div><p class="nota" style="margin-top:22px">{nota}</p></div></article></div>''')
+for p in PROD:
+    if conpagina(p):
+        assert p["codigo"],"falta el código de "+p["id"]
+        producto(p)
 
 def bloque(id,t,p,l,boton,href,img,alt,pos,cls):
     li="".join(f'<li><a href="{h}"><b>{a}</b><span>{b}</span></a></li>' for h,a,b in l)

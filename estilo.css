@@ -292,3 +292,6 @@ footer .w{padding-top:44px}.pie{gap:26px 24px}.fin{margin-top:30px}
 @media(max-width:350px){.datos .tl{font-size:13px}}
 
 @media(max-width:1240px){.datos .co{display:none}}
+.prod-t h3 a{color:inherit;text-decoration:none}.prod-t h3 a:hover{text-decoration:underline;text-underline-offset:3px}.prod-t .ima a{display:block;width:100%;height:100%}
+.ficha-p{border-top:0}.ficha-p .fotos figure+figure{margin-top:22px}.ficha-p svg{display:block;width:100%;height:auto;aspect-ratio:4/3}.ficha-p .precio{font-size:clamp(28px,3vw,40px);font-weight:600;margin-bottom:18px}
+@media(max-width:900px){.ficha-p>div:last-child{order:0}}
