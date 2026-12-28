@@ -286,3 +286,4 @@ footer .w{padding-top:44px}.pie{gap:26px 24px}.fin{margin-top:30px}
 .fotos.uno img{height:250px}
 }
 @media(max-width:360px){.datos{font-size:12.5px}.datos a{white-space:nowrap}h1{font-size:31px}}
+@media(min-width:761px){.tres.par{grid-template-columns:1fr 1fr;max-width:860px}}
