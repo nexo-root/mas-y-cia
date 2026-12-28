@@ -5,15 +5,10 @@ var e=d.querySelector('.escala');
 if(e){var b=e.querySelectorAll('button'),q=function(x){return d.getElementById(x)};
   b.forEach(function(n){n.onclick=function(){b.forEach(function(m){m.setAttribute('aria-pressed',m===n)});
     var v=n.dataset;q('pl-e').textContent=v.e;q('pl-c').textContent=v.c;q('pl-n').textContent=v.n;q('pl-t').textContent=v.t}})}
-var P=d.getElementById('pedido');
-if(P){var L=[],A=d.querySelectorAll('.ag');
-  var ver=function(){A.forEach(function(b){var si=L.indexOf(b.dataset.n)>-1;b.setAttribute('aria-pressed',si);b.textContent=si?'Agregado':'Agregar'});P.hidden=!L.length;d.body.classList.toggle('con-pedido',!!L.length);
-    d.getElementById('cuenta').textContent=L.length===1?'1 elegido':L.length+' elegidos';
-    d.getElementById('enviar').href='https://wa.me/'+P.dataset.tel+'?text='+encodeURIComponent('Hola, me interesa:\n- '+L.join('\n- ')+'\n¿Me pasan disponibilidad y precio?');
-    try{sessionStorage.setItem('pedido',JSON.stringify(L))}catch(e){}};
-  try{L=JSON.parse(sessionStorage.getItem('pedido'))||[]}catch(e){}
-  A.forEach(function(b){b.onclick=function(){var i=L.indexOf(b.dataset.n);i>-1?L.splice(i,1):L.push(b.dataset.n);ver()}});
-  d.getElementById('vaciar').onclick=function(){L=[];ver()};ver()}
+var Z=d.querySelector('.grilla');
+if(Z){var F=d.querySelectorAll('.filtros button'),fil=function(r){var hay=false;F.forEach(function(x){if(x.dataset.f===r)hay=true});if(!hay)r='';F.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f===r)});d.querySelectorAll('.grilla article').forEach(function(t){t.hidden=!!r&&t.dataset.r!==r});return r},
+  ir=function(){if(fil(location.hash.slice(1)))d.getElementById('venta').scrollIntoView()};
+  F.forEach(function(x){x.onclick=function(){fil(x.dataset.f);history.replaceState(null,'',x.dataset.f?'#'+x.dataset.f:location.pathname+location.search)}});addEventListener('hashchange',ir);ir();}
 var U=d.getElementById('fauto');
 if(U)U.onsubmit=function(v){v.preventDefault();var m=U.v.value.trim();window.open('https://wa.me/'+U.dataset.tel+'?text='+encodeURIComponent('Hola, quiero '+U.q.value+' '+U.t.value+(m?': '+m:'')+'.'),'_blank','noopener')};
 if(!('IntersectionObserver' in window))return;
